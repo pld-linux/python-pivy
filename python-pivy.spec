@@ -8,31 +8,29 @@ Summary:	Coin binding for Python 2
 Summary(pl.UTF-8):	Interfejs Pythona 2 do biblioteki Coin
 Name:		python-%{module}
 Version:	0.6.11
-Release:	1
+Release:	2
 License:	ISC
 Group:		Libraries/Python
 #Source0Download: https://github.com/coin3d/pivy/releases
 Source0:	https://github.com/coin3d/pivy/archive/%{version}/pivy-%{version}.tar.gz
 # Source0-md5:	3dea0ef976e39f9a01c7fc1c77ea98f5
-Patch0:		%{name}-swig-pyver.patch
 Patch1:		python3.patch
 URL:		https://github.com/coin3d/pivy
-BuildRequires:	Coin-devel >= 4.0.0
+# Coin 4.0.9 changed class layouts without a soname bump
+BuildRequires:	Coin-devel >= 4.0.10
 BuildRequires:	OpenGL-GLU-devel
 BuildRequires:	Qt6Gui-devel >= 5
 BuildRequires:	Qt6OpenGL-devel >= 5
 BuildRequires:	SoQt-devel >= 1.6.3
-BuildRequires:	cmake >= 3.5
+BuildRequires:	cmake >= 3.18
 %{?with_python2:BuildRequires:	python-devel >= 1:2.7}
 %{?with_python3:BuildRequires:	python3-devel >= 1:3.2}
 BuildRequires:	qt6-build
 BuildRequires:	rpm-pythonprov
 BuildRequires:	rpmbuild(macros) >= 1.714
-BuildRequires:	sed >= 4.0
 BuildRequires:	simage-devel
-BuildRequires:	swig-python >= 3.0.8
-BuildRequires:	xorg-lib-libXmu-devel
-Requires:	Coin >= 4.0.0
+BuildRequires:	swig-python >= 4.0.0
+Requires:	Coin >= 4.0.10
 Requires:	python-modules >= 1:2.7
 Provides:	python-Pivy = %{version}-%{release}
 Obsoletes:	python-Pivy < 0.5.0-0.20110922.2
@@ -54,10 +52,10 @@ wizualizacji naukowej i inżynierskiej.
 
 %package gui
 Summary:	GUI (SoQt) support for Python 2 Coin binding
-Summary(pl.UTF-8): Obsługa GUI (SoQt) do wiązań biblioteki Coin dla Pythona 2
+Summary(pl.UTF-8):	Obsługa GUI (SoQt) do wiązań biblioteki Coin dla Pythona 2
 Group:		Libraries/Python
 Requires:	%{name} = %{version}-%{release}
-Requires:	SoQt >= 1.6.3
+Requires:	SoQt >= 1.6.4
 Requires:	python-PySide2
 
 %description gui
@@ -70,7 +68,7 @@ Obsługa GUI (SoQt) do wiązań biblioteki Coin dla Pythona 2.
 Summary:	Coin binding for Python 3
 Summary(pl.UTF-8):	Interfejs Pythona 3 do biblioteki Coin
 Group:		Libraries/Python
-Requires:	Coin >= 4.0.0
+Requires:	Coin >= 4.0.10
 Requires:	python3-modules >= 1:3.2
 
 %description -n python3-pivy
@@ -89,9 +87,10 @@ wizualizacji naukowej i inżynierskiej.
 
 %package -n python3-pivy-gui
 Summary:	GUI (SoQt) support for Python 3 Coin binding
-Summary(pl.UTF-8): Obsługa GUI (SoQt) do wiązań biblioteki Coin dla Pythona 3
+Summary(pl.UTF-8):	Obsługa GUI (SoQt) do wiązań biblioteki Coin dla Pythona 3
 Group:		Libraries/Python
-Requires:	SoQt >= 1.6.3
+# first SoQt built against Coin 4.0.10
+Requires:	SoQt >= 1.6.4
 Requires:	python3-PySide6
 Requires:	python3-pivy = %{version}-%{release}
 
@@ -103,7 +102,6 @@ Obsługa GUI (SoQt) do wiązań biblioteki Coin dla Pythona 2.
 
 %prep
 %setup -q -n pivy-%{version}
-%patch -P0 -p1
 %patch -P1 -p1
 
 %build
